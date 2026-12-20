@@ -1,6 +1,6 @@
 # k-event-timerwheel
 
-K1088 · 分层时间轮 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1088 · 分层时间轮 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 分层时间轮定时器引擎，按节拍推进当前时钟并触发所有到期且未撤销的定时项，禁止倒退节拍。
 
@@ -11,7 +11,7 @@ K1088 · 分层时间轮 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_timerwheel;`：
 
 ```sh
-k add kense-labs/k-event-timerwheel --version "^0.1.0"
+k add kense-labs/k-event-timerwheel --version "^0.1.1"
 k lock
 k audit
 ```
