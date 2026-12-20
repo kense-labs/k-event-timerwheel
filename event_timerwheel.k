@@ -1,7 +1,7 @@
 namespace event_timerwheel;
 
 import std;
-import .internal.core;
+import .internal.event_timerwheel_core;
 
 struct TimerWheel {
     now:       i64    = 0,
@@ -36,7 +36,7 @@ fn cancel_timer(tw: TimerWheel&, id: i64) {
 }
 
 fn advance_tick(tw: TimerWheel&, step: i64) -> TickResult {
-    if !core::positive_step(step) {
+    if !event_timerwheel_core::positive_step(step) {
         return TickResult { ok: false, rc: 1, now_after: tw.now, fired: 0 };
     }
     tw.now += step;

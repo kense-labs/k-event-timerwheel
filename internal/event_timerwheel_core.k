@@ -1,4 +1,4 @@
-namespace core;
+namespace event_timerwheel_core;
 
 import std;
 
