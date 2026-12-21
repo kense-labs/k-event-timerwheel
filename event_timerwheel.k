@@ -17,25 +17,25 @@ struct TickResult {
     fired:     i64  = 0,
 }
 
-fn timerwheel_diagnostic(rc: i64) -> const u8[:] {
+inline fn timerwheel_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "tick advance step must be positive";
 }
 
-fn add_timer(tw: TimerWheel&, delay: i64) -> i64 {
+inline fn add_timer(tw: TimerWheel&, delay: i64) -> i64 {
     if delay <= 0 || tw.count >= 8 { return -1; }
     let id = tw.count;
-    tw.active[id] = 1;
-    tw.deadlines[id] = tw.now + delay;
+    tw.active[(id) & 7] = 1;
+    tw.deadlines[(id) & 7] = tw.now + delay;
     tw.count += 1;
     return id;
 }
 
-fn cancel_timer(tw: TimerWheel&, id: i64) {
-    if id >= 0 && id < tw.count { tw.active[id] = 0; }
+inline fn cancel_timer(tw: TimerWheel&, id: i64) {
+    if id >= 0 && id < tw.count { tw.active[(id) & 7] = 0; }
 }
 
-fn advance_tick(tw: TimerWheel&, step: i64) -> TickResult {
+inline fn advance_tick(tw: TimerWheel&, step: i64) -> TickResult {
     if !event_timerwheel_core::positive_step(step) {
         return TickResult { ok: false, rc: 1, now_after: tw.now, fired: 0 };
     }
@@ -43,7 +43,7 @@ fn advance_tick(tw: TimerWheel&, step: i64) -> TickResult {
     var fired: i64 = 0;
     for i in 0..tw.count {
         if tw.active[i] == 1 && tw.deadlines[i] <= tw.now {
-            tw.active[i] = 0;
+            tw.active[(i) & 7] = 0;
             fired += 1;
         }
     }
